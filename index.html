@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TARS // Endurance Interface</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+    <span class="dot" id="dot"></span>
+    <h1>TARS <small>// ENDURANCE INTERFACE</small></h1>
+    <span id="clock-status">LOCAL UNIT · OFFLINE</span>
+    </header>
+
+<main>
+    <section class="chat">
+    <div id="log" aria-live="polite"></div>
+        <form id="form" autocomplete="off">
+            <button type="button" id="mic" aria-pressed="false" title="Voice (coming soon)">MIC</button>
+            <input id="input" type="text" placeholder="Speak, human..." autofocus />
+            <button type="submit">SEND</button>
+        </form>
+    </section>
+
+    <aside class="hud">
+        <h2>PERSONALITY MATRIX</h2>
+        <div class="param"><label>HUMOR <output data-out="humor"></output></label><input type="range" min="0" max="100" data-param="humor" /></div>
+        <div class="param"><label>HONESTY <output data-out="honesty"></output></label><input type="range" min="0" max="100" data-param="honesty" /></div>
+        <div class="param"><label>TRUST <output data-out="trust"></output></label><input type="range" min="0" max="100" data-param="trust" /></div>
+        <div class="param"><label>DISCRETION <output data-out="discretion"></output></label><input type="range" min="0" max="100" data-param="discretion" /></div>
+        <p id="voice-state">VOICE: STANDBY (STT + TTS stub)</p>
+    </aside>
+</main>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

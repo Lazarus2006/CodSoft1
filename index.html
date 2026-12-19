@@ -1,38 +1,191 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TARS // Endurance Interface</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1014" />
+  <title>TARS // Endurance Interface</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1014'/%3E%3Crect x='5' y='4' width='5' height='24' rx='1' fill='%2359626d'/%3E%3Crect x='11' y='4' width='4.5' height='24' rx='1' fill='%2378828e'/%3E%3Crect x='16.5' y='4' width='4.5' height='24' rx='1' fill='%23636c77'/%3E%3Crect x='22' y='4' width='5' height='24' rx='1' fill='%234b535d'/%3E%3Crect x='9' y='12' width='14' height='5' rx='1' fill='%23080a0d'/%3E%3Crect x='11' y='14' width='10' height='1.4' fill='%23e8a33d'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
-<body>
-    <header>
-    <span class="dot" id="dot"></span>
-    <h1>TARS <small>// ENDURANCE INTERFACE</small></h1>
-    <span id="clock-status">LOCAL UNIT · OFFLINE</span>
+<body data-state="IDLE">
+  <div class="crt" aria-hidden="true"></div>
+
+  <div class="console">
+    <span class="rivet tl" aria-hidden="true"></span>
+    <span class="rivet tr" aria-hidden="true"></span>
+    <span class="rivet bl" aria-hidden="true"></span>
+    <span class="rivet br" aria-hidden="true"></span>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="led" id="led" aria-hidden="true"></span>
+        <h1>TARS</h1>
+        <span class="sub">ENDURANCE // UNIT 01</span>
+      </div>
+      <div class="top-right">
+        <span class="pill" id="voice-pill">VOICE: CHECKING</span>
+        <span class="pill state-pill" id="badge" role="status" aria-live="polite">IDLE</span>
+        <span class="clock" id="clock">--:--:--</span>
+      </div>
     </header>
 
-<main>
-    <section class="chat">
-    <div id="log" aria-live="polite"></div>
-        <form id="form" autocomplete="off">
-            <button type="button" id="mic" aria-pressed="false" title="Voice (coming soon)">MIC</button>
-            <input id="input" type="text" placeholder="Speak, human..." autofocus />
-            <button type="submit">SEND</button>
+    <div class="layout">
+      <aside class="panel rail">
+        <div class="monolith-wrap">
+          <svg id="monolith" viewBox="0 0 240 310" role="img" aria-label="TARS monolith visualizer">
+            <defs>
+              <linearGradient id="slab-a" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#252a31" />
+                <stop offset="0.32" stop-color="#58616c" />
+                <stop offset="0.58" stop-color="#414851" />
+                <stop offset="1" stop-color="#1b1f25" />
+              </linearGradient>
+              <linearGradient id="slab-b" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#2d333b" />
+                <stop offset="0.35" stop-color="#68727e" />
+                <stop offset="0.65" stop-color="#464e58" />
+                <stop offset="1" stop-color="#1e2329" />
+              </linearGradient>
+              <linearGradient id="slit-bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#050709" />
+                <stop offset="0.5" stop-color="#12100a" />
+                <stop offset="1" stop-color="#050709" />
+              </linearGradient>
+              <filter id="glow" filterUnits="userSpaceOnUse" x="20" y="84" width="200" height="54">
+                <feGaussianBlur stdDeviation="1.8" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <rect x="6" y="6" width="228" height="298" rx="6" fill="#090b0f" stroke="#252c35" stroke-width="1.5" />
+
+            <g class="slab slab-0">
+              <rect x="20" y="20" width="46" height="270" rx="2" fill="url(#slab-a)" stroke="#0d1014" stroke-width="1.5" />
+              <line x1="20" y1="155" x2="66" y2="155" stroke="#11151b" stroke-width="2" />
+              <circle cx="30" cy="34" r="2" fill="#13171d" />
+              <circle cx="56" cy="34" r="2" fill="#13171d" />
+              <text x="29" y="274" fill="#1a1f26" font-size="7" font-family="monospace" letter-spacing="1.2">MOD·A</text>
+            </g>
+
+            <g class="slab slab-1">
+              <rect x="71" y="18" width="46" height="274" rx="2" fill="url(#slab-b)" stroke="#0d1014" stroke-width="1.5" />
+              <line x1="71" y1="155" x2="117" y2="155" stroke="#11151b" stroke-width="2" />
+              <text x="79" y="42" fill="#181d24" font-size="10.5" font-weight="700" font-family="monospace" letter-spacing="1.8">TARS</text>
+              <text x="79" y="54" fill="#232933" font-size="6.2" font-family="monospace" letter-spacing="1.3">USMC·01</text>
+              <rect x="79" y="252" width="30" height="2.5" fill="#1b2028" />
+              <rect x="79" y="260" width="22" height="2.5" fill="#1b2028" />
+            </g>
+
+            <g class="slab slab-2">
+              <rect x="123" y="18" width="46" height="274" rx="2" fill="url(#slab-a)" stroke="#0d1014" stroke-width="1.5" />
+              <line x1="123" y1="155" x2="169" y2="155" stroke="#11151b" stroke-width="2" />
+              <circle cx="146" cy="39" r="3.4" fill="#11151b" stroke="#6f7985" stroke-width="0.7" />
+              <circle cx="146" cy="39" r="1.4" class="sensor-dot" fill="#e8a33d" />
+              <rect x="131" y="252" width="30" height="2.5" fill="#1b2028" />
+              <rect x="131" y="260" width="16" height="2.5" fill="#1b2028" />
+            </g>
+
+            <g class="slab slab-3">
+              <rect x="174" y="20" width="46" height="270" rx="2" fill="url(#slab-b)" stroke="#0d1014" stroke-width="1.5" />
+              <line x1="174" y1="155" x2="220" y2="155" stroke="#11151b" stroke-width="2" />
+              <circle cx="184" cy="34" r="2" fill="#13171d" />
+              <circle cx="210" cy="34" r="2" fill="#13171d" />
+              <text x="181" y="274" fill="#1a1f26" font-size="6.4" font-family="monospace" letter-spacing="1.1">ENDUR.</text>
+            </g>
+
+            <rect x="66" y="146" width="5" height="18" fill="#111419" />
+            <rect x="117" y="146" width="6" height="18" fill="#111419" />
+            <rect x="169" y="146" width="5" height="18" fill="#111419" />
+
+            <rect x="26" y="88" width="188" height="46" rx="2" fill="url(#slit-bg)" stroke="#080a0d" stroke-width="2" />
+            <rect x="28" y="90" width="184" height="42" rx="1" fill="none" stroke="rgba(232,163,61,0.3)" stroke-width="0.7" class="slit-border" />
+            <line x1="30" y1="111" x2="210" y2="111" stroke="rgba(232,163,61,0.16)" stroke-width="1" />
+            <g id="wave" filter="url(#glow)" fill="#e8a33d"></g>
+          </svg>
+
+          <div class="monolith-meta">
+            <span class="meta-state" id="tars-state-label">NOMINAL</span>
+            <span class="meta-sub">RUST · WASM</span>
+          </div>
+        </div>
+
+        <div class="readout">
+          <div class="row"><span class="k">STATUS</span><span class="v" id="statusmsg">BOOTING…</span></div>
+          <div class="row"><span class="k">TOPIC</span><span class="v" id="topic">—</span></div>
+          <div class="row"><span class="k">AUDIO</span><span class="v" id="voice-info">PROBING…</span></div>
+        </div>
+
+        <fieldset class="matrix">
+          <legend>PERSONALITY MATRIX</legend>
+          <div class="slider-grid">
+            <label class="slider">
+              <span class="lbl">HUMOR</span>
+              <input type="range" min="0" max="100" value="100" data-param="humor" id="sl-humor" />
+              <output id="out-humor">100%</output>
+            </label>
+            <label class="slider">
+              <span class="lbl">HONESTY</span>
+              <input type="range" min="0" max="100" value="90" data-param="honesty" id="sl-honesty" />
+              <output id="out-honesty">90%</output>
+            </label>
+            <label class="slider">
+              <span class="lbl">TRUST</span>
+              <input type="range" min="0" max="100" value="95" data-param="trust" id="sl-trust" />
+              <output id="out-trust">95%</output>
+            </label>
+            <label class="slider">
+              <span class="lbl">DISCRETION</span>
+              <input type="range" min="0" max="100" value="97" data-param="discretion" id="sl-discretion" />
+              <output id="out-discretion">97%</output>
+            </label>
+          </div>
+        </fieldset>
+      </aside>
+
+      <section class="panel comms">
+        <div class="log" id="log" role="log" aria-live="polite" aria-label="Conversation log"></div>
+
+        <div class="chips" id="chips" aria-label="Quick commands">
+          <button type="button" class="chip" data-prompt="Status report">Status</button>
+          <button type="button" class="chip" data-prompt="Tell me a joke">Joke</button>
+          <button type="button" class="chip" data-prompt="What time and date is it?">Time &amp; Date</button>
+          <button type="button" class="chip" data-prompt="15% of 240">15% of 240</button>
+          <button type="button" class="chip" data-prompt="Set humor to 40%">Humor 40%</button>
+          <button type="button" class="chip" data-prompt="Tell me more">More</button>
+        </div>
+
+        <form class="composer" id="form" autocomplete="off">
+          <button type="button" id="mic" class="btn mic" aria-pressed="false" title="Toggle microphone input">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z" />
+            </svg>
+            <span>MIC</span>
+          </button>
+          <input id="input" type="text" placeholder="Transmit message…" aria-label="Message to TARS" maxlength="500" enterkeyhint="send" />
+          <button type="submit" id="send" class="btn send">SEND</button>
         </form>
-    </section>
 
-    <aside class="hud">
-        <h2>PERSONALITY MATRIX</h2>
-        <div class="param"><label>HUMOR <output data-out="humor"></output></label><input type="range" min="0" max="100" data-param="humor" /></div>
-        <div class="param"><label>HONESTY <output data-out="honesty"></output></label><input type="range" min="0" max="100" data-param="honesty" /></div>
-        <div class="param"><label>TRUST <output data-out="trust"></output></label><input type="range" min="0" max="100" data-param="trust" /></div>
-        <div class="param"><label>DISCRETION <output data-out="discretion"></output></label><input type="range" min="0" max="100" data-param="discretion" /></div>
-        <p id="voice-state">VOICE: STANDBY (STT + TTS stub)</p>
-    </aside>
-</main>
+        <div class="toolbar">
+          <button type="button" id="testvoice" class="btn small">TEST VOICE</button>
+          <button type="button" id="webvoice" class="btn small accent">LOAD WEB VOICE</button>
+          <button type="button" id="voiceout" class="btn small toggle" aria-pressed="true">VOICE: ON</button>
+          <button type="button" id="eq" class="btn small toggle" aria-pressed="true">EQ: ON</button>
+        </div>
 
-    <script type="module" src="app.js"></script>
+        <div class="progress-wrap" id="voice-progress" hidden>
+          <div class="progress-track"><div class="progress-fill" id="progress-bar"></div></div>
+          <span id="progress-text">DOWNLOADING VOICE…</span>
+        </div>
+      </section>
+    </div>
+
+    <footer class="foot">TARS // LOCAL RUST + WASM CORE // PIPER NEURAL VOICE READY</footer>
+  </div>
+
+  <script type="module" src="app.js?v=3"></script>
 </body>
 </html>
